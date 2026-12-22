@@ -4,7 +4,8 @@
   "name": "binome-clash",
   "deployment": {
     "organizationId": "83cbae96-d181-4c08-b3f5-ff401db14c19",
-    "workspaceId": "405e3ffd-f2af-4dcb-b921-b0861545f07b"
+    "workspaceId": "405e3ffd-f2af-4dcb-b921-b0861545f07b",
+    "appId": "01a29e2c-dd55-73d7-8ebd-eedd46886d2a"
   },
   "modules": [
     {
