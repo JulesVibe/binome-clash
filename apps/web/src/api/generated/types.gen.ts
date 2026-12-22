@@ -47,6 +47,34 @@ export type ActivityRead = {
 };
 
 /**
+ * ActivityTemplateRead
+ */
+export type ActivityTemplateRead = {
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+};
+
+/**
+ * ActivityTemplateWrite
+ */
+export type ActivityTemplateWrite = {
+    /**
+     * Name
+     */
+    name: string;
+};
+
+/**
  * ActivityWrite
  */
 export type ActivityWrite = {
@@ -340,6 +368,109 @@ export type UpdateActivityResponses = {
 };
 
 export type UpdateActivityResponse = UpdateActivityResponses[keyof UpdateActivityResponses];
+
+export type ListActivityTemplatesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/activity_templates';
+};
+
+export type ListActivityTemplatesResponses = {
+    /**
+     * Response List Activity Templates
+     *
+     * Successful Response
+     */
+    200: Array<ActivityTemplateRead>;
+};
+
+export type ListActivityTemplatesResponse = ListActivityTemplatesResponses[keyof ListActivityTemplatesResponses];
+
+export type CreateActivityTemplateData = {
+    body: ActivityTemplateWrite;
+    path?: never;
+    query?: never;
+    url: '/api/v1/activity_templates';
+};
+
+export type CreateActivityTemplateErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateActivityTemplateError = CreateActivityTemplateErrors[keyof CreateActivityTemplateErrors];
+
+export type CreateActivityTemplateResponses = {
+    /**
+     * Successful Response
+     */
+    201: ActivityTemplateRead;
+};
+
+export type CreateActivityTemplateResponse = CreateActivityTemplateResponses[keyof CreateActivityTemplateResponses];
+
+export type DeleteActivityTemplateData = {
+    body?: never;
+    path: {
+        /**
+         * Template Id
+         */
+        template_id: number;
+    };
+    query?: never;
+    url: '/api/v1/activity_templates/{template_id}';
+};
+
+export type DeleteActivityTemplateErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteActivityTemplateError = DeleteActivityTemplateErrors[keyof DeleteActivityTemplateErrors];
+
+export type DeleteActivityTemplateResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteActivityTemplateResponse = DeleteActivityTemplateResponses[keyof DeleteActivityTemplateResponses];
+
+export type UpdateActivityTemplateData = {
+    body: ActivityTemplateWrite;
+    path: {
+        /**
+         * Template Id
+         */
+        template_id: number;
+    };
+    query?: never;
+    url: '/api/v1/activity_templates/{template_id}';
+};
+
+export type UpdateActivityTemplateErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateActivityTemplateError = UpdateActivityTemplateErrors[keyof UpdateActivityTemplateErrors];
+
+export type UpdateActivityTemplateResponses = {
+    /**
+     * Successful Response
+     */
+    200: ActivityTemplateRead;
+};
+
+export type UpdateActivityTemplateResponse = UpdateActivityTemplateResponses[keyof UpdateActivityTemplateResponses];
 
 export type ResetGameData = {
     body?: never;

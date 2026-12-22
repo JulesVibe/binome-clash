@@ -2,12 +2,17 @@ import { useState } from "react";
 import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { createActivity, listTeams } from "@/api/generated/sdk.gen";
+import { createActivity, listActivityTemplates, listTeams } from "@/api/generated/sdk.gen";
 import { unwrap } from "@/api/unwrap";
 
 const teamsQuery = queryOptions({
   queryKey: ["teams"],
   queryFn: () => unwrap(listTeams({ throwOnError: true })),
+});
+
+const templatesQuery = queryOptions({
+  queryKey: ["activity_templates"],
+  queryFn: () => unwrap(listActivityTemplates({ throwOnError: true })),
 });
 
 const inputClass =
@@ -22,6 +27,7 @@ const PLACES = [
 const Activite = () => {
   const queryClient = useQueryClient();
   const { data: teams, isPending, error } = useQuery(teamsQuery);
+  const { data: templates } = useQuery(templatesQuery);
   const [name, setName] = useState("");
   const [first, setFirst] = useState("");
   const [second, setSecond] = useState("");
@@ -94,6 +100,24 @@ const Activite = () => {
         onSubmit={submit}
         className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm"
       >
+        {templates && templates.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {templates.map((template) => (
+              <button
+                key={template.id}
+                type="button"
+                onClick={() => setName(template.name)}
+                className={`rounded-full border px-3 py-1 text-xs ${
+                  name === template.name
+                    ? "border-blue-600 bg-blue-600 text-white"
+                    : "border-gray-300 bg-white text-gray-700"
+                }`}
+              >
+                {template.name}
+              </button>
+            ))}
+          </div>
+        )}
         <input
           className={inputClass}
           placeholder="Nom de l'activité (ex: 100 pompes, 1er à voir un chapeau rouge…)"

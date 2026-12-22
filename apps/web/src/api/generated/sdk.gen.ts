@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateActivityData, CreateActivityErrors, CreateActivityResponses, CreateTeamData, CreateTeamErrors, CreateTeamResponses, DeleteActivityData, DeleteActivityErrors, DeleteActivityResponses, DeleteTeamData, DeleteTeamErrors, DeleteTeamResponses, GetStandingsData, GetStandingsResponses, HealthData, HealthResponses, ListActivitiesData, ListActivitiesResponses, ListTeamsData, ListTeamsResponses, ResetGameData, ResetGameResponses, UpdateActivityData, UpdateActivityErrors, UpdateActivityResponses, UpdateTeamData, UpdateTeamErrors, UpdateTeamResponses } from './types.gen';
+import type { CreateActivityData, CreateActivityErrors, CreateActivityResponses, CreateActivityTemplateData, CreateActivityTemplateErrors, CreateActivityTemplateResponses, CreateTeamData, CreateTeamErrors, CreateTeamResponses, DeleteActivityData, DeleteActivityErrors, DeleteActivityResponses, DeleteActivityTemplateData, DeleteActivityTemplateErrors, DeleteActivityTemplateResponses, DeleteTeamData, DeleteTeamErrors, DeleteTeamResponses, GetStandingsData, GetStandingsResponses, HealthData, HealthResponses, ListActivitiesData, ListActivitiesResponses, ListActivityTemplatesData, ListActivityTemplatesResponses, ListTeamsData, ListTeamsResponses, ResetGameData, ResetGameResponses, UpdateActivityData, UpdateActivityErrors, UpdateActivityResponses, UpdateActivityTemplateData, UpdateActivityTemplateErrors, UpdateActivityTemplateResponses, UpdateTeamData, UpdateTeamErrors, UpdateTeamResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -53,6 +53,40 @@ export const deleteActivity = <ThrowOnError extends boolean = false>(options: Op
  */
 export const updateActivity = <ThrowOnError extends boolean = false>(options: Options<UpdateActivityData, ThrowOnError>): RequestResult<UpdateActivityResponses, UpdateActivityErrors, ThrowOnError> => (options.client ?? client).put<UpdateActivityResponses, UpdateActivityErrors, ThrowOnError>({
     url: '/api/v1/activities/{activity_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List Activity Templates
+ */
+export const listActivityTemplates = <ThrowOnError extends boolean = false>(options?: Options<ListActivityTemplatesData, ThrowOnError>): RequestResult<ListActivityTemplatesResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListActivityTemplatesResponses, unknown, ThrowOnError>({ url: '/api/v1/activity_templates', ...options });
+
+/**
+ * Create Activity Template
+ */
+export const createActivityTemplate = <ThrowOnError extends boolean = false>(options: Options<CreateActivityTemplateData, ThrowOnError>): RequestResult<CreateActivityTemplateResponses, CreateActivityTemplateErrors, ThrowOnError> => (options.client ?? client).post<CreateActivityTemplateResponses, CreateActivityTemplateErrors, ThrowOnError>({
+    url: '/api/v1/activity_templates',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Activity Template
+ */
+export const deleteActivityTemplate = <ThrowOnError extends boolean = false>(options: Options<DeleteActivityTemplateData, ThrowOnError>): RequestResult<DeleteActivityTemplateResponses, DeleteActivityTemplateErrors, ThrowOnError> => (options.client ?? client).delete<DeleteActivityTemplateResponses, DeleteActivityTemplateErrors, ThrowOnError>({ url: '/api/v1/activity_templates/{template_id}', ...options });
+
+/**
+ * Update Activity Template
+ */
+export const updateActivityTemplate = <ThrowOnError extends boolean = false>(options: Options<UpdateActivityTemplateData, ThrowOnError>): RequestResult<UpdateActivityTemplateResponses, UpdateActivityTemplateErrors, ThrowOnError> => (options.client ?? client).put<UpdateActivityTemplateResponses, UpdateActivityTemplateErrors, ThrowOnError>({
+    url: '/api/v1/activity_templates/{template_id}',
     ...options,
     headers: {
         'Content-Type': 'application/json',

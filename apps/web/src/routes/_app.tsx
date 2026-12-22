@@ -6,6 +6,7 @@ const NAV = [
   { to: "/classement", label: "Classement", icon: "🏆" },
   { to: "/binomes", label: "Binômes", icon: "👥" },
   { to: "/activite", label: "Activité", icon: "⚡" },
+  { to: "/activites", label: "Activités", icon: "📋" },
   { to: "/historique", label: "Historique", icon: "📜" },
 ] as const;
 
@@ -22,7 +23,7 @@ const Layout = () => {
         <Outlet />
       </main>
       <nav className="fixed inset-x-0 bottom-0 border-t border-gray-200 bg-white">
-        <ul className="mx-auto grid max-w-md grid-cols-4">
+        <ul className="mx-auto grid max-w-md grid-cols-5">
           {NAV.map((item) => {
             const active = location.pathname.startsWith(item.to);
             return (
