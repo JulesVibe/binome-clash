@@ -341,6 +341,22 @@ export type UpdateActivityResponses = {
 
 export type UpdateActivityResponse = UpdateActivityResponses[keyof UpdateActivityResponses];
 
+export type ResetGameData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/reset';
+};
+
+export type ResetGameResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type ResetGameResponse = ResetGameResponses[keyof ResetGameResponses];
+
 export type GetStandingsData = {
     body?: never;
     path?: never;

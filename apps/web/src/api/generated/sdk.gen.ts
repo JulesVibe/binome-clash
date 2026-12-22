@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateActivityData, CreateActivityErrors, CreateActivityResponses, CreateTeamData, CreateTeamErrors, CreateTeamResponses, DeleteActivityData, DeleteActivityErrors, DeleteActivityResponses, DeleteTeamData, DeleteTeamErrors, DeleteTeamResponses, GetStandingsData, GetStandingsResponses, HealthData, HealthResponses, ListActivitiesData, ListActivitiesResponses, ListTeamsData, ListTeamsResponses, UpdateActivityData, UpdateActivityErrors, UpdateActivityResponses, UpdateTeamData, UpdateTeamErrors, UpdateTeamResponses } from './types.gen';
+import type { CreateActivityData, CreateActivityErrors, CreateActivityResponses, CreateTeamData, CreateTeamErrors, CreateTeamResponses, DeleteActivityData, DeleteActivityErrors, DeleteActivityResponses, DeleteTeamData, DeleteTeamErrors, DeleteTeamResponses, GetStandingsData, GetStandingsResponses, HealthData, HealthResponses, ListActivitiesData, ListActivitiesResponses, ListTeamsData, ListTeamsResponses, ResetGameData, ResetGameResponses, UpdateActivityData, UpdateActivityErrors, UpdateActivityResponses, UpdateTeamData, UpdateTeamErrors, UpdateTeamResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -59,6 +59,13 @@ export const updateActivity = <ThrowOnError extends boolean = false>(options: Op
         ...options.headers
     }
 });
+
+/**
+ * Reset Game
+ *
+ * Start a new game: drop every activity (which holds the scores) and every team.
+ */
+export const resetGame = <ThrowOnError extends boolean = false>(options?: Options<ResetGameData, ThrowOnError>): RequestResult<ResetGameResponses, unknown, ThrowOnError> => (options?.client ?? client).post<ResetGameResponses, unknown, ThrowOnError>({ url: '/api/v1/reset', ...options });
 
 /**
  * Get Standings

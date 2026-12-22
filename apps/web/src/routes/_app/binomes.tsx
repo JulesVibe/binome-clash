@@ -6,6 +6,7 @@ import {
   createTeam,
   deleteTeam,
   listTeams,
+  resetGame,
   updateTeam,
 } from "@/api/generated/sdk.gen";
 import type { TeamRead } from "@/api/generated/types.gen";
@@ -58,6 +59,17 @@ const Binomes = () => {
       queryClient.invalidateQueries({ queryKey: ["standings"] });
       queryClient.invalidateQueries({ queryKey: ["activities"] });
     },
+  });
+
+  const resetMutation = useMutation({
+    mutationFn: () => unwrap(resetGame({ throwOnError: true })),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["teams"] });
+      queryClient.invalidateQueries({ queryKey: ["standings"] });
+      queryClient.invalidateQueries({ queryKey: ["activities"] });
+      resetForm();
+    },
+    onError: (err) => setFormError(err.message),
   });
 
   const resetForm = () => {
@@ -175,6 +187,28 @@ const Binomes = () => {
           </li>
         ))}
       </ul>
+
+      <div className="rounded-xl border border-red-200 bg-red-50 p-4">
+        <p className="mb-2 text-sm text-red-800">
+          <strong>Zone dangereuse :</strong> réinitialise tous les scores et supprime tous les
+          binômes et l'historique des activités. Action irréversible.
+        </p>
+        <button
+          onClick={() => {
+            if (
+              window.confirm(
+                "Tout réinitialiser ? Tous les binômes, scores et activités seront supprimés définitivement."
+              )
+            ) {
+              resetMutation.mutate();
+            }
+          }}
+          disabled={resetMutation.isPending}
+          className="w-full rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
+        >
+          🗑 Réinitialiser les scores et supprimer tous les binômes
+        </button>
+      </div>
     </div>
   );
 };

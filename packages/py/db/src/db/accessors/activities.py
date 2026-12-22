@@ -1,3 +1,4 @@
+from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select
 
@@ -54,4 +55,9 @@ async def update_activity(
 
 async def delete_activity(session: AsyncSession, activity: Activity) -> None:
     await session.delete(activity)
+    await session.commit()
+
+
+async def delete_all_activities(session: AsyncSession) -> None:
+    await session.execute(delete(Activity))
     await session.commit()

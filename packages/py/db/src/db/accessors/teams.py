@@ -1,3 +1,4 @@
+from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import func, select
 
@@ -41,6 +42,11 @@ async def update_team(
 
 async def delete_team(session: AsyncSession, team: Team) -> None:
     await session.delete(team)
+    await session.commit()
+
+
+async def delete_all_teams(session: AsyncSession) -> None:
+    await session.execute(delete(Team))
     await session.commit()
 
 

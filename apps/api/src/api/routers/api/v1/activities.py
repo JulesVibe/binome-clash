@@ -5,7 +5,7 @@ from db.accessors import activities as activities_accessor
 from db.accessors import teams as teams_accessor
 from db.models.activities import Activity
 from fastapi import APIRouter, HTTPException, Path, Response
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from ._session import SessionDep
 
@@ -35,6 +35,8 @@ class ActivityWrite(BaseModel):
 
 
 class ActivityRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     name: str
     first_team_id: int

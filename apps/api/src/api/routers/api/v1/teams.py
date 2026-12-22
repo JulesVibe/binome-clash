@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Path, Response
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from db.accessors import teams as teams_accessor
 from ._session import SessionDep
@@ -26,6 +26,8 @@ class TeamWrite(BaseModel):
 
 
 class TeamRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     name: str
     member1: str

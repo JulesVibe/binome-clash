@@ -494,6 +494,21 @@
         ]
       }
     },
+    "/api/v1/reset": {
+      "post": {
+        "description": "Start a new game: drop every activity (which holds the scores) and every team.",
+        "operationId": "reset_game",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Reset Game",
+        "tags": [
+          "reset"
+        ]
+      }
+    },
     "/api/v1/standings": {
       "get": {
         "operationId": "get_standings",
