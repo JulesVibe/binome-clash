@@ -25,11 +25,17 @@ const displayAppName = (name: string | undefined): string => {
     .join(" ");
 };
 
+/** The app's own display name, overriding the slug-derived `APP_NAME`. */
+const CUSTOM_APP_NAME: string | undefined = "Le Clash de chipies";
+
+const resolve = (name: string | undefined): string =>
+  CUSTOM_APP_NAME ?? displayAppName(name);
+
 /**
  * The name the bundle was built with: `vite.config.ts` defines it from `APP_NAME` in the app's
  * root `.env` (the variable `mistral apps init` writes), or from the web image's build arg.
  */
-const BUILT_APP_NAME = displayAppName(import.meta.env.APP_NAME);
+const BUILT_APP_NAME = resolve(import.meta.env.APP_NAME);
 
 /**
  * The app's display name, resolved where the page is rendered: the server's `APP_NAME` when the
@@ -37,14 +43,10 @@ const BUILT_APP_NAME = displayAppName(import.meta.env.APP_NAME);
  * to the browser (`router.tsx`), so the title and brand never disagree across hydration.
  */
 export const resolveAppName = createIsomorphicFn()
-  .server(() =>
-    process.env.APP_NAME === undefined || process.env.APP_NAME === ""
-      ? BUILT_APP_NAME
-      : displayAppName(process.env.APP_NAME)
-  )
+  .server(() => resolve(process.env.APP_NAME))
   .client(() => BUILT_APP_NAME);
 
-/** The document title and the sidebar brand. Rename the app through `APP_NAME`, not here. */
+/** The document title and the page brand. */
 export const useAppName = (): string =>
   useRouteContext({
     from: "__root__",

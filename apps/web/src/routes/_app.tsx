@@ -1,5 +1,7 @@
 import { Link, Outlet, createFileRoute, useLocation } from "@tanstack/react-router";
 
+import { useAppName } from "@/app-name";
+
 const NAV = [
   { to: "/classement", label: "Classement", icon: "🏆" },
   { to: "/binomes", label: "Binômes", icon: "👥" },
@@ -9,11 +11,12 @@ const NAV = [
 
 const Layout = () => {
   const location = useLocation();
+  const appName = useAppName();
 
   return (
     <div className="flex min-h-full flex-col bg-gray-50 text-gray-900">
       <header className="border-b border-gray-200 bg-white px-4 py-3">
-        <h1 className="text-center text-lg font-bold">Binôme Clash</h1>
+        <h1 className="text-center text-lg font-bold">{appName}</h1>
       </header>
       <main className="mx-auto w-full max-w-md flex-1 px-4 pt-4 pb-24">
         <Outlet />
